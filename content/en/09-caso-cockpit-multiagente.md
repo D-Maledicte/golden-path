@@ -3,7 +3,7 @@ slug: caso-orca-cockpit-multiagente
 title: Case study — Orca as a multi-agent cockpit
 type: case-study
 order: 9
-summary: The evolution from one coordinator to separate direction, integration and packages, with cross-family auditing and verifiable acceptance.
+summary: The evolution from one coordinator to separate direction, integration and packages, with risk-based validation and verifiable acceptance.
 tags: [orca, case-study, multi-agent, worktrees, orchestration]
 related: [orquestacion, workspaces-y-worktrees, continuidad-y-observabilidad]
 area: Orca
@@ -67,21 +67,31 @@ The V4 documentation, reviewed on October 12, 2026, separates responsibilities p
 | Integration | Sol at low effort | Reconstruct state, order dependencies and integrate package evidence |
 | Package coordination | Sol at medium effort or Opus at low effort | Lead a bounded capability through acceptance |
 
-These are project assignments, not universal recommendations or model equivalences. LIVE implementation uses Luna at high effort or Sonnet; auditing switches to the opposite model family. The package can use an inverted assignment: Opus coordinates, Sonnet implements, and Sol audits. Review from a different family adds a second perspective alongside the tests.
+The project uses Luna at high effort or Sonnet for LIVE implementation. When the failure mode calls for cross-family auditing, the reviewer comes from a different model family. For example, Opus can coordinate, Sonnet can implement and Sol can audit.
 
 The current unit is **one capability, one Notion task, one branch, and one worktree**. Implementation, corrections, and audit share that branch and worktree. The reviewer works in read-only mode and records a separate verdict against the candidate. Parallelism happens across capabilities, and the package coordinator keeps ownership through handoff to integration.
 
-**BUILD/LIVE and the three-part gate already existed in V3.** V4 permits narrowly scoped LIVE changes when they cover one section, preserve its contract, involve no deletions, and have a one-step rollback. The gate requires parity with CRM, an executable rollback, and cross-family audit. The Catalyst deployment wrappers require a structured `gate.json` for this LIVE path and reject a pending or incomplete gate. Deletions and tombstones still require explicit human permission.
+**BUILD/LIVE already existed in V3.** Its three-part gate combined parity, rollback and cross-family audit. In the current V4 workflow, narrowly scoped LIVE changes cover one section, preserve its contract and have a one-step rollback. Deletions and tombstones require explicit human permission.
+
+The LIVE package records CRM parity, an exercise of the consumers' path, executable rollback and the candidate's validation. The Catalyst deployment wrappers require a complete `gate.json` in `LISTO LOCAL`, with a passing verdict tied to a SHA. The failure mode determines what earns that verdict.
+
+| Failure mode | What can happen | Required validation |
+| --- | --- | --- |
+| `abierto` (open) | Incorrect writes, lost events or data exposure | Full cross-family audit and rehearsal at real volume |
+| `cerrado` (closed) | The operation stops before making changes | Rehearsal and full verification |
+| `sin_efecto` (no operational effect) | The change affects logs, documentation or gates | Full verification |
+
+An undeclared mode requires a full audit.
 
 General direction receives a decision queue grouped by urgency: incidents, unblocking decisions and non-urgent matters. The integrator gathers evidence; it does not interrupt the person for every update or treat a pending decision as implied permission.
 
 ### From merge to accepted outcome
 
-A local test, a merged PR, and a production check are evidence of different events. One staged rollout package passed local checks and cross-family audit and was merged with the operational gate and LIVE application still pending. Its handoff preserved the candidate, the checks performed, and the remaining decision for the integrator.
+A package that prepared periodic admission for a history sync was merged with its gate at `LISTO LOCAL`. Its handoff documented CRM parity, a recovery rehearsal, a cross-family audit and a coordinated pre-window check. Those records establish readiness and integration. Application, postflight and acceptance in the agreed operating cycle each require their own evidence.
 
 The team tracks local readiness, integration, application, immediate postflight, and acceptance after the agreed operating cycle. The handoff records the latest milestone actually demonstrated, the remaining work, its owner, and the next piece of evidence.
 
-Before resuming, reconcile active workers and worktrees with Git, the task record, and the systems that show what is running. The [continuity guide](/en/entrada/continuidad-y-observabilidad) explains where each piece of evidence lives. These examples come from anonymized project records reviewed on November 17, 2026.
+Before resuming, reconcile active workers and worktrees with Git, the task record, and the systems that show what is running. The [continuity guide](/en/entrada/continuidad-y-observabilidad) explains where each piece of evidence lives. These examples come from anonymized project records reviewed on November 30, 2026.
 
 ## What Orca contributed
 

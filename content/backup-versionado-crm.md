@@ -13,7 +13,7 @@ hue: rgba(237,195,94,.25)
 
 # Del backup a una plataforma de funciones CRM
 
-> Registros operativos revisados el 17 de noviembre de 2026. La vía de despliegue multiusuario ya tiene uso registrado en producción.
+> Registros operativos revisados el 30 de noviembre de 2026. La vía de despliegue multiusuario ya tiene uso registrado en producción.
 
 ## El problema
 
@@ -37,10 +37,8 @@ Scheduler diario
   → sync Node.js
   → API de Zoho CRM en modo lectura
   → árbol generado y normalizado
-  → commit sólo ante cambio
-  → repositorio Git privado
-  → webhook de resultado
-  → alerta únicamente ante problema
+  ├─ descarga completa con cambios → commit y publicación en Git privado
+  └─ descargas fallidas → se omite el push, se guarda el detalle en el host y se alerta
 ```
 
 La credencial de sincronización sólo posee `ZohoCRM.settings.functions.READ`. La restricción vive debajo del código: aunque el proceso intentara actualizar una función, no tendría autoridad para hacerlo.
