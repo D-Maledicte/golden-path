@@ -13,7 +13,7 @@ hue: rgba(168,106,255,.24)
 
 # From backup to process map
 
-> Operational records reviewed on November 17, 2026. The original analysis pilot and a later proposal illustrate different stages of verification.
+> Operational records reviewed on November 30, 2026. The original analysis pilot and a later proposal illustrate different stages of verification.
 
 ## The second-stage leap
 
@@ -75,6 +75,8 @@ These are different checks:
 | Download after deployment | Whether downloaded code matches what was sent under the implemented comparison | Whether business effects are as expected |
 
 An idempotency fix, for example, can have a static check detecting its guard condition and still need a repeated-execution test to demonstrate that it does not duplicate effects. Having `validar.sh` improves review; it does not justify confusing code inspection with comprehensive validation.
+
+In a later fix, a portal path left a required field empty. The pull request recorded the diagnosis and the proposed function change. The next published snapshot showed the corresponding change in the generated tree. A check against a fresh snapshot can detect that code change. Verifying the resulting state transition requires evidence from the business flow.
 
 ### A read-only check can isolate the failure
 

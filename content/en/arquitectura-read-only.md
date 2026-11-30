@@ -13,7 +13,7 @@ hue: rgba(87,217,232,.22)
 
 # Read-only as an architectural decision
 
-> Operational records reviewed on November 17, 2026. Production use illustrates why observation and publication have separate authority.
+> Operational records reviewed on November 30, 2026. Production use illustrates why observation and publication have separate authority.
 
 ## Why promising not to write is not enough
 
@@ -81,6 +81,8 @@ A cloud provider credential may be detected and revoked automatically when pushe
 ## Quiet operation, active monitoring
 
 A normal run with no changes creates no commit and sends no notification. Silence is healthy only if there is a separate control that notices when the signal stops arriving.
+
+A run with failed downloads skips the push and leaves Git at the last published snapshot. The sync alert groups affected functions by error using the report on the host. An early abort that produces no report falls back to the last lines of the log.
 
 The dead-man’s switch lives outside the scheduler and distinguishes the last run from the last success. It should alert if either signal grows stale: a series of errors must not keep the health signal fresh. If it shared a process with the sync, they would die together and the silence would be ambiguous.
 

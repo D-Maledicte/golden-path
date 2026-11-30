@@ -80,7 +80,7 @@ Every important stage of work should leave a short summary outside the scrollbac
 - risks and open items;
 - exact instructions to resume.
 
-The transcript explains how you got here. The handoff says where you are.
+In the integration handoff, record the audited SHA, the head SHA validated for merge and a reference to the latest operational evidence. When an evidence-only commit follows the audit, record both SHAs so the next operator can identify what each check covered.
 
 ## The real benefit
 

@@ -13,7 +13,7 @@ hue: rgba(168,106,255,.24)
 
 # Del backup al mapa de procesos
 
-> Registros operativos revisados el 17 de noviembre de 2026. El piloto original y una propuesta posterior ilustran momentos distintos de la verificación.
+> Registros operativos revisados el 30 de noviembre de 2026. El piloto original y una propuesta posterior ilustran momentos distintos de la verificación.
 
 ## El salto de la segunda etapa
 
@@ -75,6 +75,8 @@ Son verificaciones diferentes:
 | Descarga posterior al despliegue | Si el código descargado coincide con el enviado bajo la comparación implementada | Que sus efectos de negocio sean los esperados |
 
 Una corrección de idempotencia, por ejemplo, puede tener un chequeo estático que detecte la condición de protección y aun necesitar una prueba de ejecuciones repetidas para demostrar que no duplica efectos. La presencia de `validar.sh` mejora la revisión; no autoriza a confundir inspección de código con validación integral.
+
+En una corrección posterior, una ruta del portal dejaba vacío un campo requerido. El PR registró el diagnóstico y el cambio propuesto para la función. El siguiente snapshot publicado mostró el cambio correspondiente en el árbol generado. Un chequeo sobre un snapshot fresco puede detectar ese cambio de código. Verificar la transición de estado requiere evidencia del circuito de negocio.
 
 ### Una lectura puede aislar la falla
 

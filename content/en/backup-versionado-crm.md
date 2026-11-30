@@ -13,7 +13,7 @@ hue: rgba(237,195,94,.25)
 
 # From backup to a CRM function platform
 
-> Operational records reviewed on November 17, 2026. The multi-user deployment path has recorded production use.
+> Operational records reviewed on November 30, 2026. The multi-user deployment path has recorded production use.
 
 ## The problem
 
@@ -37,10 +37,8 @@ Daily scheduler
   → Node.js sync
   → Zoho CRM API in read mode
   → generated, normalized tree
-  → commit only on change
-  → private Git repository
-  → result webhook
-  → alert only when there is a problem
+  ├─ complete download with changes → commit and publish to private Git
+  └─ failed downloads → skip push, keep details on the host and alert
 ```
 
 The synchronization credential only has `ZohoCRM.settings.functions.READ`. The restriction lives below the code: even if the process tried to update a function, it would have no authority to do so.

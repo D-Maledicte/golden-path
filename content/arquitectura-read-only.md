@@ -13,7 +13,7 @@ hue: rgba(87,217,232,.22)
 
 # Read-only como decisión arquitectónica
 
-> Registros operativos revisados el 17 de noviembre de 2026. El uso en producción muestra por qué observación y publicación tienen autoridades separadas.
+> Registros operativos revisados el 30 de noviembre de 2026. El uso en producción muestra por qué observación y publicación tienen autoridades separadas.
 
 ## Por qué no alcanza con prometer que no vamos a escribir
 
@@ -81,6 +81,8 @@ Una credencial de proveedor cloud puede ser detectada y revocada automáticament
 ## Operación silenciosa, vigilancia activa
 
 Una corrida normal sin cambios no crea commit ni manda una notificación. El silencio es saludable sólo si existe un control separado que detecta cuando la señal deja de llegar.
+
+Una corrida con descargas fallidas omite el push y deja en Git el último snapshot publicado. La alerta agrupa las funciones afectadas por error a partir del reporte que queda en el host. Si el sync aborta antes de generar el reporte, la alerta usa las últimas líneas del log.
 
 El dead-man's switch vive fuera del scheduler y distingue la última ejecución del último éxito. Debe alertar si cualquiera de esas señales envejece: una sucesión de errores no puede mantener fresca la señal de salud. Si compartiera proceso con el sync, morirían juntos y el silencio sería ambiguo.
 

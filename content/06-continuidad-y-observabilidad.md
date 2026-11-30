@@ -80,7 +80,7 @@ Cada etapa de trabajo importante debería dejar un resumen corto fuera del scrol
 - riesgos y pendientes;
 - instrucción exacta para retomar.
 
-La transcripción explica cómo se llegó. El handoff dice dónde estamos.
+En el handoff de integración, registrá el SHA auditado, el SHA de la cabeza validada para el merge y una referencia a la última evidencia operativa. Si después de la auditoría se agrega un commit de documentación o recibos, conservá ambos SHA para identificar qué cubrió cada verificación.
 
 ## Beneficio real
 

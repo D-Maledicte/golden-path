@@ -3,7 +3,7 @@ slug: caso-orca-cockpit-multiagente
 title: Caso real — Orca como cockpit multiagente
 type: case-study
 order: 9
-summary: La evolución de un coordinador único a dirección, integración y paquetes separados, con auditoría cruzada y aceptación verificable.
+summary: La evolución de un coordinador único a dirección, integración y paquetes separados, con validación según el riesgo y aceptación verificable.
 tags: [orca, caso-real, multiagente, worktrees, orquestacion]
 related: [orquestacion, workspaces-y-worktrees, continuidad-y-observabilidad]
 area: Orca
@@ -67,21 +67,31 @@ La documentación V4, revisada el 12 de octubre de 2026, separa responsabilidade
 | Integración | Sol con esfuerzo low | Reconstruir estado, ordenar dependencias e integrar evidencia de los paquetes |
 | Coordinación de paquete | Sol con esfuerzo medium u Opus con esfuerzo low | Conducir una capacidad acotada hasta su aceptación |
 
-Son asignaciones de este proyecto, no una recomendación universal ni una equivalencia entre modelos. Para implementación LIVE se usa Luna con esfuerzo high o Sonnet; la auditoría cambia a la familia opuesta al implementador. El paquete también puede seguir un esquema invertido: Opus coordina, Sonnet implementa y Sol audita. La revisión cruzada aporta una segunda perspectiva junto con las pruebas.
+El proyecto usa Luna con esfuerzo high o Sonnet para implementar en LIVE. Cuando el modo de falla exige auditoría cruzada, la revisión queda a cargo de otra familia de modelos. Por ejemplo, Opus puede coordinar, Sonnet implementar y Sol auditar.
 
 La unidad vigente es **una capacidad, una tarea de Notion, una rama y un worktree**. Implementación, correcciones y auditoría comparten esa rama y ese checkout. El auditor trabaja en modo lectura y registra un veredicto independiente sobre el candidato. El paralelismo ocurre entre capacidades y el coordinador de paquete conserva la responsabilidad hasta el handoff a integración.
 
-**BUILD/LIVE y el gate de tres partes ya existían en V3.** V4 admite cambios LIVE acotados a una sección, con el contrato intacto, sin borrados y con rollback de un paso. El gate exige paridad contra el CRM, rollback ejecutable y auditoría cruzada. Los wrappers de despliegue de Catalyst exigen un `gate.json` para este recorrido LIVE y rechazan un gate pendiente o incompleto. Los borrados y tombstones siguen requiriendo permiso humano explícito.
+**BUILD/LIVE ya existía en V3.** Su gate de tres partes combinaba paridad, rollback y auditoría cruzada. En el flujo vigente de V4, un cambio LIVE acotado cubre una sección, conserva su contrato y tiene un rollback de un paso. Los borrados y tombstones requieren permiso humano explícito.
+
+El paquete LIVE registra paridad contra el CRM, recorrido por los consumidores, rollback ejecutable y validación del candidato. Los wrappers de despliegue de Catalyst exigen un `gate.json` completo en `LISTO LOCAL`, con un veredicto `PASS` asociado a un SHA. El modo de falla determina cómo se obtiene ese veredicto.
+
+| Modo de falla | Qué puede pasar | Validación requerida |
+| --- | --- | --- |
+| `abierto` | Escrituras incorrectas, pérdida de eventos o exposición de datos | Auditoría cruzada completa y ensayo con volumen real |
+| `cerrado` | La operación frena antes de hacer cambios | Ensayo y verificación integral |
+| `sin_efecto` | El cambio afecta logs, documentación o gates | Verificación integral |
+
+Si el paquete omite el modo, se exige una auditoría completa.
 
 La dirección general recibe una bandeja de decisiones agrupadas por urgencia: incidentes, destrabes y asuntos sin apuro. El integrador reúne evidencia; no interrumpe a la persona por cada avance ni convierte una decisión pendiente en permiso implícito.
 
 ### Del merge al resultado aceptado
 
-Una prueba local, un PR integrado y una comprobación en producción acreditan hechos distintos. Un paquete de activación por fases pasó las pruebas locales y la auditoría cruzada y se integró con el gate operativo y la aplicación LIVE todavía pendientes. El handoff dejó identificado el candidato, las verificaciones hechas y la decisión que quedaba para integración.
+Un paquete que preparaba la admisión periódica de una sincronización de historial se integró con el gate en `LISTO LOCAL`. Su handoff documentó paridad con el CRM, un ensayo de recuperación, una auditoría cruzada y un check coordinado previo a la ventana. Esos registros acreditan preparación e integración. La aplicación, el postflight y la aceptación en el ciclo acordado requieren sus propios recibos.
 
 El equipo registra cuándo el paquete quedó listo local, cuándo se integró y aplicó, qué se observó en la verificación inmediata tras el despliegue (postflight) y si hubo aceptación en el ciclo real acordado. El handoff deja el último hito demostrado, el remanente, el responsable y la próxima evidencia necesaria.
 
-Al retomar, cruzá workers y worktrees activos con Git, la tarea y los sistemas que muestran qué está corriendo. La [guía de continuidad](/entrada/continuidad-y-observabilidad) explica dónde buscar cada evidencia. Los ejemplos se basan en registros anonimizados del proyecto revisados el 17 de noviembre de 2026.
+Al retomar, cruzá workers y worktrees activos con Git, la tarea y los sistemas que muestran qué está corriendo. La [guía de continuidad](/entrada/continuidad-y-observabilidad) explica dónde buscar cada evidencia. Los ejemplos se basan en registros anonimizados del proyecto revisados el 30 de noviembre de 2026.
 
 ## Qué aportó Orca
 
