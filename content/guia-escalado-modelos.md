@@ -13,7 +13,7 @@ hue: rgba(168,106,255,.24)
 
 # Elegir modelo y nivel de razonamiento
 
-> Catálogos revisados el 12 de noviembre de 2026. Privacidad y novedades de OpenCode Go verificadas el 17 de noviembre. Los nombres, límites y catálogos cambian; verificar las fichas oficiales antes de convertir esta guía en política. Las recomendaciones son criterios editoriales, no benchmarks propios.
+> Revisada el 13 de diciembre de 2026. Los nombres, límites y catálogos cambian; verificar las fichas oficiales antes de convertir esta guía en política. Las recomendaciones son criterios editoriales, no benchmarks propios. El catálogo público no garantiza acceso en un workspace concreto.
 
 ## La decisión no empieza por la marca
 
@@ -47,8 +47,8 @@ Subir razonamiento sirve cuando el modelo **puede** resolver el problema pero ne
 |---|---|---|---|
 | GPT-6 Luna | Worker rápido y eficiente | Extracción, resúmenes, tests, documentación y cambios locales verificables | La tarea requiere juicio sostenido entre archivos |
 | GPT-6.1 Terra | Especialista rápido en escritura y trabajo visual | Propuestas, interpretación de gráficos y pantallas, tareas en aplicaciones compatibles | El problema exige más razonamiento sostenido o integración compleja |
-| GPT-6.1 Sol | Generalista fuerte o coordinador, cuando esté disponible | Código complejo, investigación, herramientas y flujos agénticos con varias restricciones | Aun con razonamiento alto no sostiene el trabajo de punta a punta |
-| GPT-6 Astra | Coordinador y juez de máxima exigencia | Arquitectura, síntesis extensa, decisiones ambiguas, investigación profunda y workflows largos | Reservar para la cola difícil, no como default |
+| GPT-6.2 Sol | Generalista de trabajo cotidiano o coordinador | Desarrollo, documentos y flujos multietapa con varias fuentes | Aun con razonamiento alto no sostiene el trabajo de punta a punta |
+| GPT-6.3 Astra, cuando esté disponible | Coordinador y juez de máxima exigencia | Arquitectura, diseño visual, investigación y cambios complejos con pruebas | Reservar para la cola difícil, no como default |
 
 ### Cuándo pasar de Luna a Sol
 
@@ -66,7 +66,9 @@ Astra se justifica cuando el problema combina amplitud, ambigüedad y consecuenc
 
 Terra no es un escalón obligatorio entre Luna y Sol: es otra elección según el tipo de trabajo. Para leer un dashboard y preparar una propuesta, probar Terra; para integrar cambios complejos entre componentes, Sol; para decisiones ambiguas de punta a punta, Astra. Esta asignación es una heurística, no una garantía de resultado.
 
-GPT-6.1 Terra requiere Codex CLI 0.159.0 o superior (`codex -m gpt-6.1-terra`). GPT-6.1 Sol usa por defecto una ventana de contexto de 500.000 tokens en Codex y ChatGPT Work; eso no equivale a un cupo de uso ni elimina la necesidad de seleccionar contexto. La disponibilidad depende del plan, el cliente y el workspace; cambiar el nombre en una configuración no concede acceso. Estas recomendaciones corresponden a Work y Codex, no necesariamente al selector de Chat. [Modelos y disponibilidad](https://learn.chatgpt.com/docs/models?surface=app).
+GPT-6.1 Terra requiere Codex CLI 0.159.0 o superior (`codex -m gpt-6.1-terra`). En Codex, GPT-6.2 Sol tiene contexto predeterminado de 500.000 tokens y GPT-6.3 Astra de 272.000; `model_context_window` permite configurar hasta 872.000 para ambos. Distinguir contexto predeterminado, máximo configurable y cupo de consumo: ninguno elimina la necesidad de seleccionar contexto. Sol 6.1 y Astra 6/6.2 pueden seguir disponibles como opciones anteriores, pero ya no son la referencia principal. La disponibilidad depende del plan, cliente y workspace. Estas recomendaciones corresponden a Work y Codex, no necesariamente a Chat. [Modelos y disponibilidad](https://learn.chatgpt.com/docs/models?surface=app).
+
+**Migración:** GPT-5.6 Sol y Terra salieron del selector de Codex para la mayoría de los usuarios el 2 de diciembre. Desde el 23 de diciembre, los hilos afectados cambiarán al enviar otro mensaje: Sol 5.6 a Sol 6.2; Terra 5.6 a Terra 6.1. Revisar las excepciones de cuenta y residencia de inferencia. Esto no describe la disponibilidad de GPT-5.6 Luna vía Go. [Aviso oficial](https://learn.chatgpt.com/docs/models?surface=app#gpt-56-sol-and-terra-retirement).
 
 ## Claude: Haiku, Sonnet, Opus y Fable
 
@@ -111,7 +113,7 @@ En Codex, `Max` entrega más deliberación al mismo modelo; `Ultra` puede delega
 
 ### Calibrar por modelo, no copiar el mismo ajuste
 
-En Work y Codex, OpenAI recomienda comenzar Sol con el esfuerzo predeterminado del cliente, Luna en `High` y Astra en `Light` (`low` en CLI). Subir desde ahí cuando las pruebas muestren falta de planificación o comprobación. [Guía oficial](https://learn.chatgpt.com/docs/models?surface=app).
+En Work y Codex, OpenAI recomienda comenzar Sol 6.2 con el esfuerzo predeterminado del cliente, Luna en `High` y probar Astra 6.3 en `Light` (`low` en configuración) para una primera pasada rápida. Fast cambia la velocidad de generación, no es otro nivel de deliberación. Subir esfuerzo cuando las pruebas muestren falta de planificación o comprobación. [Guía oficial](https://learn.chatgpt.com/docs/models?surface=app).
 
 Claude usa `low`, `medium`, `high`, `xhigh` y `max`, pero no tienen equivalencia exacta con los presets de Codex. Haiku 5.5 parte de `medium`; Sonnet 5.5 tiene default `high`, aunque para coding agente bien especificado conviene empezar en `medium`. Opus 5.5 parte de `medium`. En Fable 5.2, empezar en `high`; probar `xhigh` para trabajo largo especialmente exigente y reservar `max` para casos donde una evaluación muestre una mejora que justifique el tiempo y los tokens. No trasladar ajustes de una versión a otra sin volver a medir. [Effort en Claude](https://platform.claude.com/docs/en/build-with-claude/effort).
 
@@ -120,30 +122,47 @@ Dos advertencias:
 - razonamiento alto no reemplaza contexto, herramientas ni tests;
 - mostrar el texto de *thinking* no cambia por sí solo cuánto razona el modelo. En OpenCode V2, las variantes `provider/model#variant` configuran opciones como esfuerzo o presupuesto; sus nombres y efectos dependen del modelo y proveedor. [Variantes](https://opencode.ai/v2/docs/models/).
 
+### Persistent no es otro escalón de razonamiento
+
+GPT-6.3 Astra incorporó Persistent para iterar sobre varias etapas sin esperar otro prompt. Es útil cuando el agente puede verificar avances, corregir y continuar: por ejemplo, implementar una migración por componentes y ejecutar pruebas después de cada uno. No convierte una consigna ambigua en un objetivo verificable ni concede permisos nuevos.
+
+| Control | Qué cambia | Criterio para elegirlo |
+|---|---|---|
+| Max | Más deliberación del modelo seleccionado | Una investigación difícil e indivisible |
+| Ultra | Subagentes para partes independientes | Trabajo con una división y una integración claras |
+| Persistent | Continuidad e iteración hacia un objetivo | Varias etapas con comprobaciones y condición de finalización |
+
+Persistent está apagado por defecto en la app de escritorio; requiere habilitarlo y seleccionar Astra 6.3. Mientras está activo, el esfuerzo queda fijo y el consumo puede aumentar considerablemente. En Responses API, persistent reasoning está en beta y admite hasta 24 horas por solicitud; no trasladar ese límite a todos los clientes. Antes de usarlo, definir resultado, restricciones, pruebas, presupuesto y cuándo detenerse o pedir intervención. Los gates de producción y las aprobaciones siguen aplicando. [Trabajo prolongado](https://learn.chatgpt.com/docs/long-running-work?surface=app) · [Lanzamiento de Astra 6.3](https://learn.chatgpt.com/docs/whats-new/gpt-63-astra).
+
 ## OpenCode Go: mapa práctico del catálogo
 
-OpenCode Go reúne modelos de varios proveedores. Al 12 de noviembre ofrece Go (USD 10/mes), Go Plus (USD 40/mes) y Go Teams (USD 20 por miembro/mes, mínimo dos miembros). Go y Plus corresponden a workspaces de un miembro; Teams cubre workspaces con varias personas, con límites individuales, pero no service accounts. La tabla siguiente es una **heurística editorial de arranque**, no un benchmark oficial. La presencia en el catálogo no demuestra aptitud para una tarea: los modelos nuevos quedan en evaluación hasta pasar pruebas del repositorio. [Planes y catálogo](https://opencode.ai/docs/console/go/).
+OpenCode Go reúne modelos de varios proveedores. Ofrece Go (USD 10/mes), Go Plus (USD 40/mes) y Go Teams (USD 20 por miembro/mes, desde un miembro). Go y Plus cubren al suscriptor y las API keys del workspace; los demás miembros usan modelos gratuitos o saldo. Teams asigna cupo individual a cada miembro, pero no cubre service accounts. Go y Plus también ofrecen períodos de 3, 6 y 12 meses, con descuentos de hasta 10%, sin ampliar el cupo mensual. La tabla siguiente es una **heurística editorial de arranque**, no un benchmark: evaluar los modelos nuevos antes de asignarles un rol estable. [Planes y catálogo](https://opencode.ai/docs/console/go/).
 
 | Opciones del catálogo de Go | Punto de partida sugerido | Papel inicial |
 |---|---|---|
 | Grok 4.7 | Revisión independiente y segunda opinión | Reviewer selectivo |
-| GLM 5.3 Flash, 5.3, 5.2 | 5.3 Flash para trabajo acotado; 5.3 para planificación y cambios cruzados | Worker económico; 5.3 como escalamiento |
+| GLM 5.4, 5.3 y 5.3 Flash | Comparar 5.4 contra 5.3 en las mismas tareas; Flash para trabajo acotado | 5.4 en evaluación; worker o coordinador según pruebas |
 | GPT-6 Luna y GPT-5.6 Luna | GPT-6 Luna para implementación, refactors, tests y documentación verificable; 5.6 como fallback probado | Worker general |
 | Gemini 4 Argon | Comparar contra tareas reales antes de asignarle un rol estable | En evaluación |
-| Kimi K3.1 Pro, K3, K2.7 Code | K2.7 Code para código; evaluar K3.1 Pro frente a K3 en tareas exigentes | Worker de código; Pro en evaluación |
-| LongCat 2.0 | Mantenimiento simple, lotes y tareas repetibles | Worker de volumen |
+| Kimi K3.1 Pro y K3 | Comparar en síntesis, código y tareas de horizonte largo | Rol condicionado a evaluación |
+| LongCat 2.5 | Probar lotes y mantenimiento verificable; no asumir gratuidad | Worker evaluado |
 | MiMo V2.6 Flash y Pro | Flash para tareas baratas y comprobables; Pro cuando hace falta más juicio | Worker económico |
-| MiniMax M3.1 Flash y M3 | Evaluar Flash en tareas acotadas; comparar M3 en cambios con más contexto | Worker general evaluado |
+| MiniMax M4, M3.1 Flash y M3 | Evaluar M4 contra las variantes ya conocidas; Flash en tareas acotadas | M4 en evaluación; worker general |
 | Muse Spark 1.3 y 1.2 Contributor (regiones limitadas) | Implementación, tests y docs con alcance bien delimitado | Contributor acotado |
 | Qwen4 Max | Evaluar en cambios multiarchivo frente a Qwen3.8 Max con las mismas pruebas | En evaluación |
 | Qwen3.8 Max, 3.8 Flash, 3.7 Plus | 3.8 Flash para volumen; 3.8 Max para planificación y revisión | Worker o reviewer según variante |
-| DeepSeek V4.1 Flash y V4 Pro | Flash para trabajo corriente; Pro para debugging y revisión, después de evaluar | Worker especializado |
-| Hy4, Hy4 preview y Hy3 | Evaluar Hy4 estable por separado; mantener preview fuera del camino crítico | Worker evaluado o experimental |
-| Step 5 Preview | No asumir gratuidad por conservar el nombre preview | Evaluación aislada |
-| Beam Free, Iceman Contributor Free, LongCat 2.5 Free y Hy4 Flash Free | Disponibilidad temporal; revisar regiones y entrenamiento antes de enviar datos | Experimentación temporal |
+| DeepSeek V4.1 Flash 1017 y V4 Pro | Flash para trabajo corriente; Pro para debugging y revisión, después de evaluar | Worker especializado |
+| Hy4 y Hy4 flash | Evaluar cada variante; flash ya no figura como Free | Worker evaluado |
+| Step 5 | Probar la versión actual sin heredar conclusiones del preview | Evaluación aislada |
+| Beam Contributor e Iceman Contributor Free | Revisar entrenamiento y regiones antes de enviar datos | Experimentos sin información sensible |
+| SubQ Savant 1.4 Free y Muse Ember 1.1 Free | Listados en la API pública; disponibilidad temporal y acceso según workspace | Evaluación, sin depender de gratuidad futura |
 | Claude Haiku 5.5 | Extracción, clasificación y subagentes acotados | Worker de volumen |
 
-Los modelos pagos comparten un cupo. Los montos en dólares por modelo y plan indican cuánto uso cubriría el cupo si usaras sólo ese modelo. Cambiar de modelo sigue descontando del mismo cupo. Las ventanas de cinco horas, semana y mes representan el 20%, 50% y 100% del límite mensual. Los recuentos de solicitudes son estimaciones, no garantías. Cada respuesta informa `opencode.allowance`. Una opción barata puede tener un cupo menor; las variantes gratuitas y descuentos son temporales. No fijar una política sobre una promoción. [Catálogo y límites](https://opencode.ai/docs/console/go/).
+Los modelos pagos comparten un cupo. Los montos por modelo indican cuánto uso cubriría si usaras sólo ese modelo; cambiar de modelo no reinicia el consumo. Las ventanas de cinco horas y semana permiten usar hasta el 20% y 50% del cupo mensual. Los recuentos de solicitudes son estimaciones. Consultar Console o `/inference/go/v1/usage` para el consumo, y `/inference/go/v1/models` para límites, modalidades y esfuerzos. Las opciones gratuitas y promociones son temporales. [Límites y API](https://opencode.ai/docs/console/go/).
+
+**El cupo incluido no siempre detiene el gasto:** con Use balance habilitado, las solicitudes pasan al saldo después de agotarlo. Teams lo activa por defecto. Revisar esta opción y los presupuestos antes de dejar agentes largos trabajando; cambiar de modelo no es una solución para resetear el cupo.
+
+La API permite evitar equivalencias falsas de razonamiento: DeepSeek Flash declara `low/high/max`, Pro `high/max` y Kimi K3 sólo `max`. Un selector no debe inventar niveles intermedios. Go también lista modelos `decision` (Jev 1.14, Gemini Decision 1, GPT-6 Luna Decision) y embeddings: clasificarlos por función, no como otros workers conversacionales. El listado público puede diferir de lo habilitado para una API key. [Metadatos del catálogo](https://opencode.ai/docs/console/api/models) · [Endpoint público](https://opencode.ai/inference/go/v1/models).
 
 ### Privacidad antes que capacidad
 
@@ -151,14 +170,14 @@ La política de privacidad del workspace también aplica a Go. Por defecto bloqu
 
 | Modelos o familia, vía Go | Entrenamiento declarado | Retención declarada |
 |---|---|---|
-| Grok 4.7, GPT-6/5.6 Luna, Claude Haiku 5.5 | No | 30 días |
-| Gemini 4 Argon | No | Hasta 55 días para monitoreo de abuso |
+| Grok 4.7, GPT-6/5.6 Luna, Claude Haiku 5.5 | No | No ZDR según metadatos actuales; consultar plazo en las condiciones del endpoint |
+| Gemini 4 Argon | No | No ZDR según metadatos actuales; consultar condiciones de monitoreo de abuso |
 | GLM, Kimi, MiMo, Qwen, MiniMax, Hy y LongCat | No | 0 días para los endpoints indicados en la tabla oficial |
-| Muse Spark Contributor e Iceman Contributor Free | Sí | No ZDR |
-| Beam Free | No | 30 días |
-| DeepSeek V4.1 Flash y V4 Pro | No | 0 días bajo acuerdo renovable mensualmente |
+| Muse Spark Contributor, Beam Contributor e Iceman Contributor Free | Sí | No ZDR |
+| SubQ Savant 1.4 Free y Muse Ember 1.1 Free | No, según metadatos actuales | No ZDR; no inferir días a partir de ese indicador |
+| DeepSeek V4.1 Flash y V4 Pro | No | La API actual declara ZDR; comprobar condiciones vigentes |
 
-DeepSeek y LongCat 2.5 Free requieren región Global; este último está alojado en China. Muse Contributor requiere habilitar endpoints pagos que entrenan con las solicitudes. El acuerdo ZDR de DeepSeek está vigente hasta el **30 de noviembre de 2026**: revisarlo antes de reutilizar esta condición en una política. Estas condiciones son del servicio Go y del endpoint, no propiedades universales del modelo. [Privacidad y restricciones](https://opencode.ai/docs/console/go/#privacy).
+DeepSeek y LongCat 2.5 requieren región Global. Muse Spark Contributor y Beam Contributor requieren habilitar endpoints pagos que entrenan con solicitudes. No transferir a Beam Contributor la antigua condición de Beam Free: hoy declara entrenamiento y no ZDR. Para DeepSeek, la fecha contractual registrada en noviembre ya venció: al 13 de diciembre la API sigue declarando `zdr: true`, pero no se corroboró una nueva fecha contractual. Si el flujo depende de ese acuerdo, verificarlo antes de enviar datos. Estas condiciones pertenecen al servicio y endpoint, no al modelo en abstracto. [Restricciones](https://opencode.ai/docs/console/go/#privacy) · [Indicadores actuales de entrenamiento y ZDR](https://opencode.ai/inference/go/v1/models).
 
 ### Cómo usar esta tabla sin enamorarse del ranking
 
@@ -200,6 +219,8 @@ El selector no es una jerarquía de empleados. Es una caja de cambios: el mejor 
 ## Fuentes oficiales
 
 - [OpenAI: modelos recomendados y niveles de razonamiento](https://learn.chatgpt.com/docs/models)
+- [OpenAI: Persistent y trabajo prolongado](https://learn.chatgpt.com/docs/long-running-work?surface=app)
+- [OpenAI: lanzamiento de GPT-6.3 Astra](https://learn.chatgpt.com/docs/whats-new/gpt-63-astra)
 - [OpenAI: guía del modelo más reciente](https://developers.openai.com/api/docs/guides/latest-model)
 - [Anthropic: panorama actual de modelos Claude](https://platform.claude.com/docs/en/models/overview)
 - [Anthropic: cómo elegir un modelo](https://platform.claude.com/docs/en/about-claude/models/choosing-a-model)
@@ -208,4 +229,6 @@ El selector no es una jerarquía de empleados. Es una caja de cambios: el mejor 
 - [Anthropic: Fable 5.2, límites y retención](https://platform.claude.com/docs/en/models/fable-5-2/overview)
 - [Anthropic: niveles de effort por modelo](https://platform.claude.com/docs/en/build-with-claude/effort)
 - [OpenCode Go: modelos, precios, privacidad y límites vigentes](https://opencode.ai/docs/console/go/)
+- [OpenCode: API de metadatos de modelos](https://opencode.ai/docs/console/api/models)
+- [OpenCode Go: catálogo público en vivo](https://opencode.ai/inference/go/v1/models)
 - [OpenCode V2: modelos y variantes de razonamiento](https://opencode.ai/v2/docs/models/)
