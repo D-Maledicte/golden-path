@@ -59,7 +59,7 @@ Review agents are kept separate, when appropriate, from those who did the implem
 
 ## Case evolution: V4, October 2026
 
-The V4 documentation, reviewed on October 12, 2026, separates responsibilities previously concentrated in one coordinator. The earlier design remains part of the case history; the current allocation distinguishes three levels:
+The V4 documentation, reviewed on October 12, 2026, separated responsibilities previously concentrated in one coordinator. The earlier design remains part of the case history, and so does this section, because [V5](#evolution-v5-december-2026) changed the model allocation. At the time, the allocation distinguished three levels:
 
 | Level | Assignment in this environment | Responsibility |
 | --- | --- | --- |
@@ -82,6 +82,53 @@ A local test, a merged PR, and a production check are evidence of different even
 The team tracks local readiness, integration, application, immediate postflight, and acceptance after the agreed operating cycle. The handoff records the latest milestone actually demonstrated, the remaining work, its owner, and the next piece of evidence.
 
 Before resuming, reconcile active workers and worktrees with Git, the task record, and the systems that show what is running. The [continuity guide](/en/entrada/continuidad-y-observabilidad) explains where each piece of evidence lives. These examples come from anonymized project records reviewed on November 17, 2026.
+
+## Evolution: V5, December 2026
+
+As of December 16, 2026, according to the operator, the allocation changed in three ways. Package coordination allows two schemes of equal standing, cross-family audit is concentrated in a single stage with rules based on who implemented, and wildcards without a fixed role appear. The operator reported no changes to the unit of work, the LIVE gate, permissions for deletions, or the decision queue; this revision keeps them as described in V4.
+
+| Level | Assignment in this environment | Responsibility |
+| --- | --- | --- |
+| General direction | Opus at medium effort | Conversation with the human operator, priorities and cross-cutting decisions |
+| Integration (master coordinator) | Sol at low effort; medium only when needed | Reconstruct state, order dependencies and integrate package evidence |
+| Package coordination | Sol medium coordinates and Luna high implements, or Opus low coordinates and Sonnet implements | Lead a bounded capability through acceptance |
+| Cross-family audit | Depends on who implemented (see below) | Independent verdict at the LIVE gate or on request |
+| Wildcards | Fable on the Claude side and Astra on the Codex side | No fixed role; only the operator launches them |
+
+As in V4, these are project assignments, not universal recommendations or model equivalences.
+
+### Two package schemes, one human decision
+
+Neither scheme is the main one or the exception. The human operator chooses each week which one is used, based on how load is spread across the available families. It is a human capacity decision, not an automatic router: no agent switches schemes because it detects low quota or a hard task. The [human quota protocol](/en/entrada/protocolos-humanos-cuota-rct-overdrive) applies the same idea: alerts inform and the person decides.
+
+Fixing the scheme per week rather than per task has a practical consequence that we infer from the design. Packages opened that week share the same allocation, so the auditing family is settled before work starts and is not renegotiated at every handoff.
+
+### Cross-family audit in a single stage
+
+Audit happens once: at the LIVE gate or when someone requests it. The auditing model depends on who implemented:
+
+| Implemented by | Situation | Audited by |
+| --- | --- | --- |
+| Luna | Regular gate | Sonnet |
+| Luna | Large gate | Opus at medium effort |
+| Sonnet | Non-critical change | Sol at low effort |
+| Sonnet | Critical change | Astra at low effort; medium only on the critical points |
+
+"Critical" has an operational definition: a LIVE change with database migrations or path cutovers. The explicit rule is that no Codex-family model audits another Codex model. With the full table, both branches end up crossing families: Luna's work is reviewed by the Claude side and Sonnet's by the Codex side.
+
+Two things change from V4. The auditor in the inverted scheme is no longer always the same; it depends on how critical the change is. Raising effort is also limited to the critical points instead of applying to the whole audit.
+
+### Wildcards and personal assistant
+
+Fable and Astra have no fixed role in the charter. Only the operator launches them; a coordinator does not add them on its own initiative. Astra also appears in the audit table, but there it fills an explicit assignment for critical changes, not a free wildcard role.
+
+The operator also uses a personal coordination assistant whose model they choose on their own. That assistant sits outside the role charter: it holds none of the levels in the table, and its choice does not change the audit rules.
+
+### Families in the rules, identifiers in one table
+
+The charter's rules name families: Opus, Sonnet, Sol, Luna. Exact model identifiers live in a single table, controlled by an automated guard.
+
+This is a transferable design point. Role rules change when policy changes; the table changes when the provider's catalog does. Separating them avoids rewriting every rule for a new version and reduces the risk of a stale identifier surviving in a forgotten prompt or configuration. It is the same distinction between alias and effective identifier raised in the guide to [routing by model, effort, role and harness](/en/entrada/enrutamiento-modelo-esfuerzo-rol-harness). The guard only covers the table: checking which model actually ran in a session is still a separate verification.
 
 ## What Orca contributed
 

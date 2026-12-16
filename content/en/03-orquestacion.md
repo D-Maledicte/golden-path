@@ -42,7 +42,7 @@ The pattern you can apply today with regular workspaces and terminals:
 5. the manager reviews and merges;
 6. production actions respect the authorized scope and applicable gate.
 
-The initial case required human intervention for every production step. In its V4 evolution, reviewed on October 12, 2026, certain small LIVE operations have previously bounded autonomy; others, such as deletions, still require explicit permission. Project policy defines that boundary: opening an Orca terminal does not grant authority. The [cockpit case](/en/entrada/caso-orca-cockpit-multiagente#case-evolution-v4-october-2026) details the current separation between general direction, integration and package coordination.
+The initial case required human intervention for every production step. Since its V4 evolution, reviewed on October 12, 2026, certain small LIVE operations have previously bounded autonomy; others, such as deletions, still require explicit permission. Project policy defines that boundary: opening an Orca terminal does not grant authority. The [cockpit case](/en/entrada/caso-orca-cockpit-multiagente#evolution-v5-december-2026) details, in its V5 revision of December 16, 2026, the current separation between general direction, integration, package coordination and cross-family audit.
 
 This layer does not depend on an experimental feature. Its authority lives in the work contract, Git and the review process.
 

@@ -42,7 +42,7 @@ Es el patrón que puede aplicarse hoy usando workspaces y terminales normales:
 5. el gerente revisa e integra;
 6. las acciones productivas respetan el alcance autorizado y el gate aplicable.
 
-El caso inicial exigía intervención humana para cada paso productivo. En su evolución V4, revisada el 12 de octubre de 2026, ciertas operaciones LIVE pequeñas tienen autonomía previamente delimitada; otras, como borrados, siguen necesitando permiso explícito. La política del proyecto decide ese borde: Orca no lo concede por abrir una terminal. El [caso del cockpit](/entrada/caso-orca-cockpit-multiagente#evolucion-del-caso-v4-octubre-de-2026) detalla la separación actual entre dirección general, integración y coordinación de paquetes.
+El caso inicial exigía intervención humana para cada paso productivo. Desde su evolución V4, revisada el 12 de octubre de 2026, ciertas operaciones LIVE pequeñas tienen autonomía previamente delimitada; otras, como borrados, siguen necesitando permiso explícito. La política del proyecto decide ese borde: Orca no lo concede por abrir una terminal. El [caso del cockpit](/entrada/caso-orca-cockpit-multiagente#evolucion-v5-diciembre-de-2026) detalla, en su revisión V5 del 16 de diciembre de 2026, la separación actual entre dirección general, integración, coordinación de paquetes y auditoría cruzada.
 
 Esta capa no depende de una función experimental. Su autoridad está en el contrato de trabajo, Git y el proceso de revisión.
 
